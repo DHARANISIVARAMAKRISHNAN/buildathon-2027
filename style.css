@@ -1,0 +1,287 @@
+/* ---------- 1. GLOBAL + COLOURS ---------- */
+:root {
+  --navy: #0B1020;
+  --card: #151D32;
+  --green: #C6FF4D;   /* highlight colour 1 */
+  --cyan: #3DD9FF;    /* highlight colour 2 */
+  --gray: #A6AEC0;
+  --line: #263152;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+.g { color: var(--green); }
+.c { color: var(--cyan); }
+
+/* ---------- 2. BUTTON ---------- */
+.btn {
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  color: var(--navy);
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 999px;
+  display: inline-block;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(61, 217, 255, 0.35); }
+.btn-large { padding: 15px 40px; font-size: 1.1rem; }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* ---------- 3. HEADER (logo | nav | button) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 5%;
+  background: rgba(11, 16, 32, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+.logo span { color: var(--green); }
+.nav { display: flex; gap: 26px; }
+.nav a { color: var(--gray); font-size: 0.95rem; transition: color 0.2s; }
+.nav a:nth-child(odd):hover { color: var(--green); }
+.nav a:nth-child(even):hover { color: var(--cyan); }
+
+/* ---------- 4. HERO (desktop: text LEFT | circle + date + venue RIGHT) ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 80px max(5%, calc((100% - 1200px) / 2));
+  background:
+    radial-gradient(circle at 10% 20%, rgba(198, 255, 77, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(61, 217, 255, 0.14), transparent 40%);
+}
+.hero-text { flex: 0 1 460px; text-align: left; }
+.hero h1 { font-size: 3.3rem; line-height: 1.15; margin-bottom: 20px; }
+.hero h1 span { display: block; }
+.hero p { color: var(--gray); font-size: 1.1rem; margin-bottom: 30px; }
+
+/* date | circle | venue */
+.hero-visual {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.info { flex: 1 1 0; min-width: 0; }
+.info h3 { font-size: 1rem; margin-bottom: 4px; }
+.info p { font-size: 1.1rem; font-weight: 600; margin: 0; color: #FFFFFF; line-height: 1.4; }
+.date { text-align: right; padding-right: 18px; border-right: 4px solid var(--green); }
+.date h3 { color: var(--green); }
+.venue { text-align: left; padding-left: 18px; border-left: 4px solid var(--cyan); }
+.venue h3 { color: var(--cyan); }
+
+/* gradient ring: outer = gradient, inner = navy */
+.circle {
+  width: 210px;
+  height: 210px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--green), var(--cyan));
+  box-shadow: 0 0 50px rgba(61, 217, 255, 0.25);
+}
+.circle span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.1rem;
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* ---------- 5. COMMON SECTION ---------- */
+.section { padding: 70px 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
+.section h2 { font-size: 2.3rem; margin-bottom: 14px; }
+.section h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  margin: 12px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+}
+.section-intro { color: var(--gray); margin-top: 16px; }
+
+/* ---------- 6. CARDS ---------- */
+.cards { display: flex; gap: 24px; margin-top: 36px; align-items: stretch; }
+.card {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 32px 26px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:nth-child(even) { border-top-color: var(--cyan); }
+.card:hover { transform: translateY(-4px); }
+.card h3 { color: var(--green); margin-bottom: 12px; font-size: 1.35rem; }
+.card:nth-child(even) h3 { color: var(--cyan); }
+.card p { color: var(--gray); }
+
+/* prizes: all 3 cards identical style */
+#prizes .card, #prizes .card:nth-child(even) { border-top-color: var(--green); }
+#prizes .card h3, #prizes .card:nth-child(even) h3 { color: var(--cyan); }
+.prize .amount { color: var(--green); font-size: 2.4rem; font-weight: 800; }
+
+/* ---------- 7. SCHEDULE ---------- */
+.days { display: flex; gap: 24px; margin-top: 36px; align-items: stretch; text-align: left; }
+.day {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+}
+.day:first-child { border-top: 4px solid var(--green); }
+.day:last-child { border-top: 4px solid var(--cyan); }
+.day h3 { font-size: 1.5rem; margin-bottom: 12px; }
+.day:first-child h3 { color: var(--green); }
+.day:last-child h3 { color: var(--cyan); }
+.day li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.time { flex: 0 0 100px; font-weight: 700; }
+.day:first-child .time { color: var(--green); }
+.day:last-child .time { color: var(--cyan); }
+
+/* ---------- 8. ELIGIBILITY ---------- */
+.checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+.checklist li {
+  flex: 1 1 calc(50% - 16px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 18px 20px;
+  text-align: left;
+}
+.checklist li:nth-child(even) { border-left-color: var(--cyan); }
+.deadline {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 28px;
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  font-size: 1.15rem;
+}
+.deadline strong { color: var(--green); }
+
+/* ---------- 9. SPONSORS ---------- */
+.sponsors { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 36px; }
+.sponsor {
+  flex: 1 1 0;
+  min-width: 150px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid var(--green);
+  border-radius: 10px;
+  padding: 28px 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.sponsor:nth-child(even) { border-bottom-color: var(--cyan); }
+
+/* ---------- 10. FOOTER ---------- */
+.footer {
+  background: var(--card);
+  border-top: 4px solid;
+  border-image: linear-gradient(90deg, var(--green), var(--cyan)) 1;
+  text-align: center;
+  padding: 48px 5% 32px;
+  margin-top: 40px;
+}
+.footer h2 { margin-bottom: 10px; }
+.footer p a { color: var(--green); }
+.social { display: flex; justify-content: center; gap: 28px; margin: 18px 0; }
+.social a { color: var(--cyan); }
+.social a:hover, .footer p a:hover { color: #FFFFFF; }
+.copy { color: var(--gray); font-size: 0.9rem; }
+
+/* ---------- 11. TABLET (1000px kku keezhe) ---------- */
+@media (max-width: 1000px) {
+  .hero { flex-direction: column; text-align: center; gap: 48px; padding: 64px 5%; }
+  .hero-text { flex: none; text-align: center; max-width: 640px; }
+  .hero h1 span { display: inline-block; }
+  .hero-visual { width: 100%; max-width: 760px; }
+}
+
+/* ---------- 12. MOBILE (700px kku keezhe) ---------- */
+@media (max-width: 700px) {
+  html { scroll-padding-top: 120px; }
+
+  /* navbar - always visible, 2 neat rows */
+  .site-header { flex-wrap: wrap; padding: 10px 5%; gap: 6px 10px; }
+  .logo { font-size: 1.1rem; }
+  .btn { padding: 8px 20px; font-size: 0.95rem; }
+  .nav {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 16px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .nav a { font-size: 0.82rem; }
+
+  /* hero: everything centred and stacked */
+  .hero { padding: 40px 5% 48px; gap: 36px; }
+  .hero h1 { font-size: 2.1rem; }
+  .hero p { font-size: 1rem; }
+  .hero-visual { flex-direction: column; gap: 16px; max-width: 360px; }
+  .circle { order: -1; width: 160px; height: 160px; margin-bottom: 4px; }
+  .circle span { font-size: 2.3rem; }
+  .info { width: 100%; flex: none; background: var(--card); border-radius: 10px; padding: 14px 16px; }
+  .date, .venue { text-align: center; border: 0; padding: 14px 16px; }
+  .date { border-top: 4px solid var(--green); }
+  .venue { border-top: 4px solid var(--cyan); }
+
+  /* sections */
+  .section { padding: 48px 5%; }
+  .section h2 { font-size: 1.7rem; }
+  .cards, .days { flex-direction: column; gap: 16px; margin-top: 28px; }
+  .card { padding: 24px 20px; }
+  .day { padding: 22px 18px; }
+  .day li { gap: 14px; }
+  .time { flex-basis: 84px; font-size: 0.95rem; }
+  .checklist { gap: 12px; margin-top: 28px; }
+  .checklist li { flex-basis: 100%; }
+  .deadline { font-size: 1rem; padding: 10px 20px; }
+  .sponsors { gap: 12px; margin-top: 28px; }
+  .sponsor { flex: 1 1 calc(50% - 6px); min-width: 0; padding: 22px 8px; font-size: 1rem; }
+  .footer { padding: 40px 5% 28px; }
+  .social { gap: 20px; flex-wrap: wrap; }
+}
